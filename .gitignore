@@ -13,3 +13,6 @@ __pycache__/
 !model/mecatronica.bin
 model/*.tsv
 model/guide.h
+!en/model/mechatronics.bin
+en/model/*.tsv
+en/model/guide.h

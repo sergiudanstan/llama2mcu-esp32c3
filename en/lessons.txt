@@ -1,0 +1,64 @@
+Mechatronics;mechatronic engineering;mechatronic systems|Mechatronics combines mechanics, electronics and software to control physical systems.|In a 3D printer, software coordinates motors, heaters and sensors.
+Sensor;sensors|A sensor converts a physical quantity into a measurable signal.|A thermistor changes its electrical resistance as the temperature changes.
+Actuator;actuators|An actuator converts energy into motion or force in response to a command.|A pneumatic cylinder pushes a part onto a conveyor belt.
+Transducer;transducers|A transducer converts one physical quantity into another according to a known relationship.|A load cell converts an applied force into an electrical signal.
+Encoder;encoders;rotary encoder;rotary encoders|An encoder converts position or displacement into a coded signal.|An encoder on a motor shaft measures its angle of rotation.
+Incremental encoder;incremental encoders|An incremental encoder produces pulses that indicate changes in position relative to a reference.|At 1,000 pulses per revolution, 250 pulses in one direction represent 90 degrees.
+Absolute encoder;absolute encoders|An absolute encoder gives each position it can distinguish a unique code.|At startup, a single-turn absolute encoder reports the shaft angle within one revolution.
+Inductive sensor;inductive sensors;inductive proximity sensor|An inductive sensor detects metal objects through changes in an electromagnetic field.|An inductive sensor detects each tooth as a metal gear rotates past it.
+Capacitive sensor;capacitive sensors;capacitive proximity sensor|A capacitive sensor detects changes in capacitance when a material approaches.|A capacitive sensor can detect water through the thin plastic wall of a tank.
+Ultrasonic sensor;ultrasonic sensors;ultrasonic rangefinder|An ultrasonic sensor estimates distance by measuring how long a sound pulse takes to return.|An echo delay of 2 ms at a sound speed of 343 m/s corresponds to 34.3 cm.
+Accelerometer;accelerometers|An accelerometer measures specific force along one or more axes.|An accelerometer on a motor housing measures vibration.
+Gyroscope;gyroscopes;gyro;gyros|A MEMS gyroscope measures angular velocity about an axis.|A drone uses a gyroscope to measure how fast its body rotates.
+IMU;inertial measurement unit;imus|An inertial measurement unit usually combines an accelerometer and a gyroscope.|A mobile robot uses IMU data to estimate changes in orientation.
+DC motor;DC motors;direct current motor|A DC motor converts direct current electrical energy into rotary motion.|A small geared DC motor drives a wheel on a mobile robot.
+Stepper motor;stepper motors;stepper;stepping motor|A stepper motor moves its rotor in angular steps as it receives a sequence of commands.|A motor with a 1.8 degree step takes 200 full steps per revolution.
+Servomotor;servomotors;servo;servo motor;servo motors|A servomotor works in a feedback loop to control position, speed or torque.|A position servo turns a robotic finger to the requested angle.
+BLDC motor;brushless DC motor;BLDC;brushless motor|A BLDC motor uses electronic switching instead of mechanical brushes to produce rotation.|An electronic speed controller drives the brushless motor that spins a drone propeller.
+Motor driver;motor drivers|A motor driver supplies the voltage and current a motor needs in response to control signals.|A microcontroller sends pulses to a driver that energizes the phases of a stepper motor.
+H-bridge;hbridge;h bridges|An H-bridge lets a circuit reverse the voltage across a load.|An H-bridge lets a mobile robot turn a DC motor in either direction.
+PWM;pulse width modulation;PWM signal;PWM signals|Pulse width modulation varies the duration of pulses to control the average value of a signal.|An ideal PWM signal switching between 0 and 5 V at 40% duty cycle averages 2 V.
+Duty cycle;PWM duty cycle|Duty cycle is the fraction of a signal period for which the signal is active.|A signal that is active for 3 ms in every 10 ms has a duty cycle of 30%.
+Frequency;signal frequency|Frequency is the number of cycles per second, measured in hertz.|A signal with a period of 10 ms has a frequency of 100 Hz.
+PID;PID controller;PID control;PID loop;PID controllers|A PID controller combines proportional, integral and derivative actions to reduce the control error.|A PID controller adjusts heater power to keep the temperature at its setpoint.
+Proportional term;proportional action;Kp;P term|The proportional term multiplies the current error by a gain called Kp.|For an error of 3 units and a gain of 2, the proportional contribution is 6.
+Integral term;integral action;Ki;I term|The integral term accumulates error over time and can eliminate a persistent offset.|If a motor runs slightly below the target speed, integral action gradually increases the command.
+Derivative term;derivative action;Kd;D term|The derivative term responds to the rate of change of the error and can damp oscillations.|Derivative action can reduce overshoot as a moving axis rapidly approaches its target.
+Feedback;feedback control;negative feedback|Feedback returns information about the output to the controller so it can adjust the command.|An encoder measures speed and the controller compares it with the requested speed.
+Closed-loop control;closed loop;closed loop system|A closed-loop system uses the measured output to adjust its control signal.|A thermostat measures room temperature and switches the heater according to the difference from the setpoint.
+Open-loop control;open loop;open loop system|An open-loop system issues commands without using the measured output to correct them.|A dispenser runs a pump for two seconds without measuring the volume delivered.
+Control error;error signal;tracking error|Control error is the difference between the requested value and the measured value.|A target of 1,000 rpm and a measured speed of 950 rpm give an error of 50 rpm.
+Microcontroller;microcontrollers;MCU;MCUs|A microcontroller combines a processor, memory and peripherals in one programmable chip.|An ESP32 reads a sensor and sends commands to a motor driver.
+ESP32;ESP32-C3;ESP32C3;ESP 32|ESP32 is a family of microcontrollers used for control, data acquisition and communication.|An ESP32-C3 can run a small model locally and display its answers on a round screen.
+PLC;PLCs;programmable logic controller|A programmable logic controller reads inputs and controls outputs in industrial equipment.|On a sorting line, a PLC reads sensors and controls cylinders that divert parts.
+ADC;analog to digital converter;analogue to digital converter|An ADC converts an analog voltage into a numerical code.|A 12-bit ADC has 4,096 possible codes from 0 to 4,095.
+DAC;digital to analog converter;digital to analogue converter|A DAC converts a numerical code into an analog signal.|A DAC can generate the reference voltage for an amplifier.
+I2C;IIC;I2C bus;inter integrated circuit|I2C is a synchronous serial bus with a data line and a clock line.|A microcontroller talks to two sensors with different addresses on the same pair of wires.
+SPI;SPI bus;serial peripheral interface|SPI is a synchronous serial interface that uses a clock and device selection signals.|The ESP32-C3 sends pixels to the round display over SPI.
+UART;UART communication;universal asynchronous receiver transmitter|A UART sends and receives serial data without a shared clock line.|Two microcontrollers can exchange messages over TX and RX lines at the same baud rate.
+CAN;CAN bus;controller area network|CAN is a serial bus where nodes send identified messages and arbitrate access to the bus.|Several controllers in a vehicle exchange messages over a shared CAN bus.
+Industrial robot;industrial robots;robot;robots|An industrial robot is an automatically controlled, reprogrammable manipulator used in production.|A robot arm picks parts from a conveyor and places them in a box.
+Cartesian robot;Cartesian robots;gantry robot|A Cartesian robot moves its tool along perpendicular linear axes.|A Cartesian 3D printer positions its nozzle relative to a part along the X, Y and Z axes.
+SCARA robot;SCARA;SCARA robots|A SCARA robot typically uses two parallel rotary joints for planar motion and a vertical axis.|A SCARA robot picks up a component and inserts it vertically into a slot.
+Delta robot;Delta robots|A Delta robot has parallel arms that move a shared platform.|A Delta robot rapidly sorts products on a moving conveyor belt.
+Parallel robot;parallel robots;parallel manipulator|A parallel robot connects its base to a moving platform through multiple kinematic chains.|A Stewart platform changes position and orientation using six linear actuators.
+Serial robot;serial robots;serial manipulator|A serial robot has an open chain of joints from the base to the tool.|An arm with a shoulder, elbow and wrist is a serial mechanism.
+Mobile robot;mobile robots|A mobile robot can change its location within its environment.|A robot with two driven wheels turns by changing their relative speeds.
+End effector;end effectors;robotic end effector|An end effector is the device at the tip of a robot arm that performs a task.|A suction cup on a robot arm lifts a sheet of glass.
+Gripper;grippers;robotic gripper|A gripper is an end effector that grasps and releases objects.|A parallel gripper with two fingers can hold a cylindrical part.
+Degree of freedom;degrees of freedom;DOF|The degrees of freedom count the independent coordinates needed to describe a system's configuration.|A free rigid body in space has six degrees of freedom, three translations and three rotations.
+Joint;joints;robot joint;robotic joint|A joint allows some relative motions between two links while restricting others.|A revolute joint lets a robot arm rotate about one axis.
+Kinematics;robot kinematics|Kinematics describes position, velocity and acceleration without considering the forces that cause motion.|Finding the tip speed of a rotating arm is a kinematics problem.
+Forward kinematics;direct kinematics;FK|Forward kinematics determines the position and orientation of the end effector from the joint coordinates.|For a planar arm with two links, joint angles and link lengths determine the tip position.
+Inverse kinematics;IK|Inverse kinematics finds joint coordinates that place the end effector at a desired position and orientation.|A planar arm can reach the same point with its elbow up or down.
+Jacobian;Jacobian matrix;robot Jacobian|The Jacobian maps joint velocities to the linear and angular velocity of the end effector.|For a planar arm, the Jacobian converts joint rates into the velocity of the tip.
+Singularity;singularities;kinematic singularity;robot singularity|At a singularity, the Jacobian loses rank and some instantaneous motions become unavailable.|A fully extended planar arm with two rotary joints cannot instantly move its tip along the arm.
+Workspace;robot workspace;work envelope|A robot's workspace describes the positions its end effector can reach.|A planar arm with links of 30 and 20 cm can reach at most 50 cm from its base.
+Dynamics;robot dynamics|Dynamics relates motion to the forces and torques acting on a system.|Calculating the torque required to accelerate a robot arm is a dynamics problem.
+Torque;moment of force;motor torque|Torque measures the turning effect of a force about an axis.|A perpendicular force of 10 N applied 0.2 m from the axis produces 2 N m of torque.
+Gear reducer;speed reducer;reduction gearbox;gear reduction|A gear reducer lowers output speed and can increase the available torque.|A 5 to 1 reduction turns an input speed of 1,000 rpm into an output of 200 rpm.
+Gear train;gears;gear pair;gearing|A gear train transmits motion and torque through meshing teeth.|A gear with 20 teeth driving a gear with 40 teeth halves the output speed.
+Ball screw;ball screws;ballscrew|A ball screw converts rotation into linear motion using balls between a screw and a nut.|A screw with a lead of 5 mm per turn moves its nut 15 mm in three turns.
+Pneumatics;pneumatic system;pneumatic systems|Pneumatics uses compressed air to transfer energy and produce motion.|A pneumatic cylinder opens and closes the fingers of a gripper.
+Hydraulics;hydraulic system;hydraulic systems|Hydraulics uses pressurized liquid to transmit force and motion.|A hydraulic cylinder lifts the arm of an excavator.
+Ohm's law;ohms law;Ohm law|For an ohmic resistor, voltage equals current times resistance. V = I x R.|A current of 0.02 A through a 100 ohm resistor produces a voltage drop of 2 V.

@@ -1,3 +1,4 @@
+#include "language.h"
 #include "tutor.h"
 #include "display.h"
 #include "esp_timer.h"
@@ -7,15 +8,14 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
 static void send(const char *s) {
     if(usb_serial_jtag_is_connected()) usb_serial_jtag_write_bytes(s,strlen(s),pdMS_TO_TICKS(100));
 }
 
-static const char help[]="\r\nMecatronică | 64 de teme | ESP32-C3\r\n"
-    "Ce este un encoder?  /  Dă-mi un exemplu de PWM\r\n"
-    ":teme = lista   :ajutor = comenzi   :repetă = reafișare\r\n"
-    "Un număr cere definiția. BOOT alternează definiția și exemplul.\r\n";
+static const char help[]=HELP_TITLE
+    HELP_SAMPLE
+    HELP_COMMANDS
+    HELP_BUTTON;
 
 void app_main(void) {
     usb_serial_jtag_driver_config_t usb={.tx_buffer_size=2048,.rx_buffer_size=512};
@@ -34,7 +34,7 @@ void app_main(void) {
         char c;
         if(usb_serial_jtag_read_bytes(&c,1,pdMS_TO_TICKS(30))!=1) {
             if(!button()) continue;
-            snprintf(input,sizeof input,"%s%s",next%2?"Exemplu de ":"Ce este ",title(next/2));
+            snprintf(input,sizeof input,"%s%s",next%2?EXAMPLE_PREFIX:DEFINE_PREFIX,title(next/2));
             next=(next+1)%(2*lessons());
             n=strlen(input);
             overflow=false;
@@ -55,19 +55,19 @@ void app_main(void) {
         } else if(c=='\r'||c=='\n') {
             input[n]=0;
             send("\r\n");
-            if(overflow) send("Întrebare prea lungă.\r\n");
-            else if(!strcmp(input,":teme")) {
+            if(overflow) send(TOO_LONG);
+            else if(!strcmp(input,TOPICS)) {
                 for(int j=0;j<lessons();j++) {
                     char row[88];snprintf(row,sizeof row,"%d. %s\r\n",j+1,title(j));send(row);
                 }
-            } else if(!strcmp(input,":repeta") || !strcmp(input,":repetă")) {
+            } else if(!strcmp(input,REPEAT) || !strcmp(input,REPEAT_ALT)) {
                 if(answer[0]) { display_begin(answer);send(answer);send("\r\n");change=esp_timer_get_time()+4800000; }
             } else if(!n || input[0]==':') send(help);
             else {
                 char *end;
                 long id=strtol(input,&end,10);
                 if(!*end && id>0 && id<=lessons()) {
-                    snprintf(input,sizeof input,"Ce este %s",title(id-1));
+                    snprintf(input,sizeof input,DEFINE_PREFIX "%s",title(id-1));
                     next=(id-1)*2+1;
                 }
                 display_begin(input);

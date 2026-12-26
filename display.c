@@ -1,10 +1,10 @@
+#include "language.h"
 #include "display.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include "font.h"
-
 enum { SIZE = 160, STRIP = 16, LINES = 5, TEXT_WIDTH = 114 };
 static _Alignas(4) uint16_t pixels[STRIP][SIZE];
 static int top;
@@ -173,10 +173,10 @@ static void render(void) {
         }
         if (!rows) {
             book(23);
-            centered("Mecatronic\177",64,WHITE);
+            centered(LCD_TITLE,64,WHITE);
             for (int x=57;x<104;x++) dot(x,76,EDGE);
-            centered("Apas\177 BOOT",100,MINT);
-            centered("sau USB",120,WHITE);
+            centered(LCD_BUTTON,100,MINT);
+            centered(LCD_USB,120,WHITE);
         } else {
             book(13);
             for (int i=0;i<rows;i++)

@@ -4,7 +4,7 @@ import numpy as np
 import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
-from corpus import pairs,tests,sequence,write_data,vocab
+from corpus import pairs,sequence,write_data,vocab,checkpoint
 
 D,H,L,N,K,V,S=96,256,3,4,2,len(vocab),48
 B,T=64,32
@@ -50,7 +50,7 @@ class Tutor(nn.Module):
 
 def export(model):
     angles=np.arange(S)[:,None]*10000.**(-np.arange(0,D//N,2)/(D//N))
-    with open('model/mecatronica.bin','wb') as f:
+    with checkpoint.open('wb') as f:
         f.write(struct.pack('<7i',D,H,L,N,K,V,S))
         def put(x):f.write(np.asarray(x,dtype='<f4').tobytes())
         put(model.embedding.weight)
@@ -102,5 +102,4 @@ if __name__=='__main__':
             if i>=300:export(model)
     from hashlib import sha256
     from pathlib import Path
-    checkpoint=Path('model/mecatronica.bin')
     Path('model/SHA256SUMS').write_text(f"{sha256(checkpoint.read_bytes()).hexdigest()}  {checkpoint}\n")

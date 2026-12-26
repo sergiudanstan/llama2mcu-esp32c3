@@ -28,32 +28,48 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('port')
     parser.add_argument('--all',action='store_true',help='check both responses for each topic')
+    parser.add_argument('--english',action='store_true',help='check English firmware')
     args = parser.parse_args()
     base = Path(__file__).resolve().parent
-    records = [row.split('|') for row in (base/'lectii.txt').read_text(encoding='utf-8').splitlines()]
+    if args.english:
+        base = base/'en'
+    corpus = base/('lessons.txt' if args.english else 'lectii.txt')
+    records = [row.split('|') for row in corpus.read_text(encoding='utf-8').splitlines()]
     names = [row[0].split(';')[0] for row in records]
     if len(records) != 64:
         raise ValueError('Expected 64 topics')
-    queries = [('Ce este un encoder?', records[4][1]),
-               ('Dă-mi un exemplu de PWM.', records[19][2]),
-               ('Ce este cinematica inversă?', records[52][1]),
-               ('Cum funcționează un regulator PID?', records[22][1])]
+    if args.english:
+        help_cmd, topics_cmd = ':help', ':topics'
+        banner, weather, refusal = 'Mechatronics | 64 topics', 'How is the weather?', 'Topic not recognized'
+        prompts = ('Define {}', 'Example of {}')
+        queries = [('What is an encoder?', records[4][1]),
+                   ('Give me an example of PWM.', records[19][2]),
+                   ('What is inverse kinematics?', records[52][1]),
+                   ('How does a PID controller work?', records[22][1])]
+    else:
+        help_cmd, topics_cmd = ':ajutor', ':teme'
+        banner, weather, refusal = 'Mecatronică | 64 de teme', 'Cum este vremea?', 'Nu am o lecție'
+        prompts = ('Ce este {}?', 'Exemplu de {}')
+        queries = [('Ce este un encoder?', records[4][1]),
+                   ('Dă-mi un exemplu de PWM.', records[19][2]),
+                   ('Ce este cinematica inversă?', records[52][1]),
+                   ('Cum funcționează un regulator PID?', records[22][1])]
     if args.all:
-        queries = [(q, row[j]) for name, row in zip(names,records)
-                   for j,q in [(1,f'Ce este {name}?'),(2,f'Exemplu de {name}')]]
+        queries = [(q.format(name), row[j]) for name, row in zip(names,records)
+                   for j,q in enumerate(prompts,1)]
     out = base/'evidence'
     out.mkdir(exist_ok=True)
     file = out/('all-usb.log' if args.all else 'sample-usb.log')
     with serial.Serial(args.port,115200,timeout=.15,write_timeout=2) as usb, file.open('wb') as log:
         time.sleep(.6)
         usb.reset_input_buffer()
-        help_text,_ = prompt(usb,':ajutor',log)
-        if 'Mecatronică | 64 de teme' not in help_text:
+        help_text,_ = prompt(usb,help_cmd,log)
+        if banner not in help_text:
             raise RuntimeError('Unexpected firmware')
-        topics,_ = prompt(usb,':teme',log)
-        compare(':teme',topics.splitlines(),[f'{i}. {name}' for i,name in enumerate(names,1)])
-        rejected,_ = prompt(usb,'Cum este vremea?',log)
-        if not rejected.startswith('Nu am o lecție'):
+        topics,_ = prompt(usb,topics_cmd,log)
+        compare(topics_cmd,topics.splitlines(),[f'{i}. {name}' for i,name in enumerate(names,1)])
+        rejected,_ = prompt(usb,weather,log)
+        if not rejected.startswith(refusal):
             raise RuntimeError('Out-of-scope question accepted')
         for i,(query,answer) in enumerate(queries,1):
             actual,seconds = prompt(usb,query,log)

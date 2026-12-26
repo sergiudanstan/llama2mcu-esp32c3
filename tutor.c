@@ -1,3 +1,4 @@
+#include "language.h"
 #include "tutor.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -87,6 +88,14 @@ static bool approved_answer(char *query,int target,char *response) {
 
 static int intent(const char *text, int *topic) {
     // Match whole terms only. Reject compound or unsupported questions.
+#ifdef TUTOR_EN
+    static const char *intro[]={"","what is","what is a","what is an","what is the","what are","what s","what s a","what s an",
+        "explain","explain a","explain an","explain the","please explain","please define","define","tell me about","describe",
+        "how does","how does a","how does an","what does","what does a","what does an","how do","what do"};
+    static const char *examples[]={"example","example of","example of a","example of an","example for","an example of",
+        "give an example of","give an example for","give me an example of","give me an example of a","give me an example of an",
+        "show me an example for","show me an example of","practical example of","application of","where is","how is"};
+#else
     static const char *intro[]={"","un","o","ce e","ce este","ce este un","ce este o","ce e un","ce e o",
         "ce inseamna","ce inseamna un","ce inseamna o","cum functioneaza","cum functioneaza un",
         "cum functioneaza o","ce face","ce face un","ce face o","ce rol are","ce rol are un","ce rol are o",
@@ -96,12 +105,19 @@ static int intent(const char *text, int *topic) {
         "un exemplu pentru","exemplu pentru","da un exemplu pentru","un exemplu de","exemplu cu","da un exemplu cu",
         "unde se foloseste","unde se foloseste un","unde se foloseste o","exemplu practic",
         "da mi o aplicatie pentru","arata un exemplu de","aplicatie","cum se aplica","da mi un exemplu pentru"};
+#endif
     for(size_t j=0;j<COUNT(terms);j++) {
         size_t m=strlen(terms[j].name);
         const char *pos=strstr(text,terms[j].name);
         if(!pos || (pos!=text && pos[-1]!=' ')) continue;
         const char *tail=pos+m;
+#ifdef TUTOR_EN
+        if (*tail && strcmp(tail," briefly") && strcmp(tail," please") &&
+            strcmp(tail," work") && strcmp(tail," mean") && strcmp(tail," used") &&
+            strcmp(tail," do") && strcmp(tail," used for")) continue;
+#else
         if (*tail && strcmp(tail," pe scurt") && strcmp(tail," te rog")) continue;
+#endif
         size_t len=pos==text?0:(size_t)(pos-text)-1;
         *topic=terms[j].lesson;
         for(size_t i=0;i<COUNT(intro);i++)
@@ -117,15 +133,19 @@ bool ask(const char *input,char *response) {
     clean(input,query);
     int topic=-1,mode=intent(query,&topic);
     if(mode<0 || strlen(input)>INPUT_MAX) {
-        strcpy(response,"Nu am o lecție pentru întrebare. Scrie :teme sau întreabă «Ce este un encoder?»");
+        strcpy(response,UNKNOWN);
         return false;
     }
     int target=2*topic+mode;
     if(approved_answer(query,target,response)) return true;
     clean(titles[topic],base);
+#ifdef TUTOR_EN
+    snprintf(query,sizeof query,"%s%.160s",mode?"example of ":"what is ",base);
+#else
     snprintf(query,sizeof query,"%s%.160s",mode?"exemplu de ":"ce este ",base);
+#endif
     if(approved_answer(query,target,response)) return true;
-    strcpy(response,"Nu pot confirma răspunsul. Încearcă altă temă din :teme.");
+    strcpy(response,UNVERIFIED);
     return false;
 }
 #ifndef ESP_PLATFORM
@@ -144,7 +164,7 @@ int main(int argc,char **argv) {
             int ids[40];char query[INPUT_MAX+1];
             clean(input,query);
             if(generate(query,response,ids)<0) strcpy(response,"<invalid>");
-        } else if(!strcmp(input,":teme")) {
+        } else if(!strcmp(input,TOPICS)) {
             for(int j=0;j<lessons();j++) printf("%s%s",j?" | ":"",title(j));
             puts("");fflush(stdout);continue;
         } else ask(input,response);

@@ -21,7 +21,7 @@ Testul scurt prin USB a confirmat meniul, toate cele 64 de titluri, refuzul unei
 
 Timpii includ transferul USB și pauza de 0,5 s pentru afișarea întrebării. Fiecare răspuns a fost comparat cu textul din [lectii.txt](../lectii.txt).
 
-**Testul extins pe placă este parțial.** Primele 67 de răspunsuri au corespuns exact. Conexiunea USB s-a întrerupt înainte de primirea răspunsului 68. Mediana pentru cele 67 de răspunsuri a fost de 1,89 s. Celelalte 61 de răspunsuri din acest test, butonul BOOT și aspectul fizic al ecranului nu au fost verificate pe această versiune.
+**Testul extins pe placă este parțial.** Primele 67 de răspunsuri au corespuns exact. Conexiunea USB s-a întrerupt înainte de primirea răspunsului 68. Mediana pentru cele 67 de răspunsuri a fost de 1,89 s. Celelalte 61 de răspunsuri din acest test și butonul BOOT nu au fost verificate pe această versiune. Aspectul fizic al ecranului este documentat numai prin [fotografiile](../README.ro.md#fotografii-de-pe-placă) răspunsurilor despre encoder și senzor.
 
 ## Teste locale
 
@@ -29,4 +29,4 @@ Pe Mac, modelul cuantizat și codul de inferență C au produs exact textele aș
 
 Testul de afișare a verificat pe calculator lățimea liniilor, încadrarea în cerc și numărul de caractere pe 254 de cadre. Un test cu limită de doi pixeli a declanșat eroarea așteptată. Comparatorul USB a respins un răspuns greșit introdus deliberat.
 
-Pentru repetare, vezi [instrucțiunile de test](../README.md#test-pe-alt-pc).
+Pentru repetare, vezi [instrucțiunile de test](../README.ro.md#test-pe-alt-pc).
