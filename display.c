@@ -10,7 +10,8 @@ static _Alignas(4) uint16_t pixels[STRIP][SIZE];
 static int top;
 static unsigned frames;
 static bool done;
-static char text[2048];
+static char text[768];
+static const char *page;
 static char lines[LINES][48];
 static int rows;
 
@@ -67,7 +68,7 @@ static void hardware_init(void) {
     }
 }
 
-bool story_button(void) {
+bool button(void) {
     if (gpio_get_level(BOOT)) return false;
     vTaskDelay(pdMS_TO_TICKS(25));
     if (gpio_get_level(BOOT)) return false;
@@ -104,15 +105,15 @@ static void dot(int x, int y, unsigned color) {
 
 static int width(const char *s) {
     int w=0;
-    for (;*s;s++) w+=glyphs[*s-32].advance;
+    for (;*s;s++) w+=glyphs[(unsigned char)*s-32].advance;
     return w;
 }
 
 static void centered(const char *s, int baseline, unsigned ink) {
-    if (baseline+5<top || baseline-14>=top+STRIP) return;
+    if (baseline+5<top || baseline-16>=top+STRIP) return;
     int x=(SIZE-width(s))/2;
     for (;*s;s++) {
-        const __typeof__(*glyphs) *g=&glyphs[*s-32];
+        const __typeof__(*glyphs) *g=&glyphs[(unsigned char)*s-32];
         for (int y=0;y<g->h;y++) {
             int row=baseline+g->y+y;
             if ((unsigned)(row-top)>=STRIP) continue;
@@ -139,29 +140,28 @@ static void book(int y) {
         }
 }
 
-// Rewrap after each token so a partial word moves intact when it grows.
+// Fit one page to the circular face without splitting ordinary words.
 static void wrap(void) {
     rows=0;
-    const char *s=text;
-    while (*s) {
+    const char *s=page;
+    while (*s && rows<LINES) {
         while (*s==' ') s++;
         if (!*s) break;
         int n=0, space=-1, w=0;
         while (s[n] && n<(int)sizeof lines[0]-1) {
             if (s[n]==' ') space=n;
-            w+=glyphs[s[n]-32].advance;
+            w+=glyphs[(unsigned char)s[n]-32].advance;
             if (w>TEXT_WIDTH) break;
             n++;
         }
         if (s[n] && space>0) n=space;
-        if (rows==LINES) {
-            memmove(lines,lines+1,sizeof lines[0]*(LINES-1));
-            rows--;
-        }
         memcpy(lines[rows],s,n);
         lines[rows++][n]=0;
         s+=n;
     }
+    while (*s==' ') s++;
+    page=s;
+    done=!*page;
 }
 
 static void render(void) {
@@ -173,10 +173,10 @@ static void render(void) {
         }
         if (!rows) {
             book(23);
-            centered("TinyStories",64,WHITE);
+            centered("Mecatronic\177",64,WHITE);
             for (int x=57;x<104;x++) dot(x,76,EDGE);
-            centered("Press BOOT",100,MINT);
-            centered("or use USB",121,WHITE);
+            centered("Apas\177 BOOT",100,MINT);
+            centered("sau USB",120,WHITE);
         } else {
             book(13);
             for (int i=0;i<rows;i++)
@@ -196,33 +196,33 @@ static void render(void) {
 
 void display_init(void) {
     hardware_init();
+    page=text;
     render();
 }
 
-void display_append(const char *part) {
-    size_t n=strlen(text);
-    for (;*part && n+1<sizeof text;part++) {
-        unsigned char c=*part;
-        text[n++]=c>=32 && c<127 ? c : ' ';
+static unsigned char glyph(const unsigned char **p) {
+    unsigned c=*(*p)++;
+    if (c>=32 && c<127) return c;
+    if (c>=0xc2 && c<=0xdf && **p>=128 && **p<192) {
+        static const uint16_t ro[]={0xc483,0xc3a2,0xc3ae,0xc899,0xc89b,0xc482,0xc382,
+                                    0xc38e,0xc898,0xc89a,0xc397,0xc2b7,0xc2ab,0xc2bb};
+        c=c*256+*(*p)++;
+        for (size_t i=0;i<sizeof ro/sizeof *ro;i++) if (c==ro[i]) return 127+i;
     }
+    return ' ';
+}
+
+void display_begin(const char *message) {
+    const unsigned char *src=(const unsigned char *)message;
+    size_t n=0;
+    while (*src && n<sizeof text-1) text[n++]=glyph(&src);
     text[n]=0;
+    page=text;
     render();
 }
 
-void display_begin(const char *prompt) {
-    text[0]=0;
-    done=false;
-    display_append(prompt);
-}
-
-void display_finish(void) {
-    done=true;
+bool display_next(void) {
+    if (done) return false;
     render();
-}
-
-void display_report(void (*send)(const char *)) {
-    char buf[64];
-    snprintf(buf,sizeof buf,"LCD 160x160 | %u frames | %d lines\r\n",frames,rows);
-    send(buf);
-    for (int i=0;i<rows;i++) { send(lines[i]); send("\r\n"); }
+    return true;
 }

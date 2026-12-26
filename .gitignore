@@ -10,3 +10,6 @@ __pycache__/
 *.map
 *.log
 *.env
+!model/mecatronica.bin
+model/*.tsv
+model/guide.h

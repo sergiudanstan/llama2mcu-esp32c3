@@ -16,9 +16,9 @@ except serial.SerialException as exc:
     sys.exit(f"Cannot open {port}. Check the cable and close other serial monitors.\n{exc}")
 
 with usb:
-    print(f"Connected to {port}   •   ESP32-C3   •   TinyStories 2.8M")
-    print("Press Enter for a story or type a short English opening and press Enter.")
-    print("Esc stops a story. :test benchmarks the board. Ctrl+C exits.", flush=True)
+    print(f"Connected to {port}   •   ESP32-C3   •   Mecatronică")
+    print("Scrie :teme sau pune o întrebare. De exemplu, «Ce este un encoder?»")
+    print("Tastează :repeta pentru reafișare. Ctrl+C închide terminalul.", flush=True)
     old = termios.tcgetattr(0)
     try:
         tty.setraw(0)

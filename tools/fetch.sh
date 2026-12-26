@@ -25,11 +25,10 @@ if [[ ! -f upstream/.ready ]]; then
         "https://codeload.github.com/OmarAzizi/llama2mcu/tar.gz/$commit"
     mkdir -p upstream
     tar -xzf llama2mcu.tar.gz -C upstream --strip-components=1 \
-        "llama2mcu-$commit"/{compiler,runtime,models/stories3M.bin,models/tok2048.bin,THIRD_PARTY_NOTICES.md}
+        "llama2mcu-$commit"/{compiler,runtime,THIRD_PARTY_NOTICES.md}
     touch upstream/.ready
 fi
-verify upstream/models/stories3M.bin a2302f6fe254969b6c49a6938df839dfb5d8c2123a44e844146ef6b9d388edb1
-verify upstream/models/tok2048.bin 3f7400ee05b86fb3ef98b0e2546913a974ff7b4c26a3a31b62349fb24ad7fb90
+if [[ ${1:-} == --host-only ]]; then exit 0; fi
 
 fetch gen_esp32part.py 02f6c1c5f012393d47987ee64bc50ba319a2eda48cbcec754d8cfaf780cce529 \
     https://raw.githubusercontent.com/espressif/esp-idf/v5.5.4/components/partition_table/gen_esp32part.py
