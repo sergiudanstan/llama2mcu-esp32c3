@@ -15,7 +15,7 @@ A small offline tutor for the [Waveshare ESP32-C3-LCD-0.71](https://docs.wavesha
 
 ## Running on the board
 
-These photos show the **Romanian** firmware on the physical board. The English firmware has been built and tested on a computer, but it has not been flashed to a board yet.
+These photos show the **Romanian** firmware on the physical board. The English firmware has also been installed on this board and checked over USB, but there are no photos of it yet.
 
 <p align="center">
   <img src="docs/encoder-1.jpg" width="380" alt="Round display showing the first page of the Romanian encoder definition">
@@ -62,10 +62,10 @@ This is a tutor with a fixed set of answers, not a general chatbot. [tutor.c](tu
 | Training phrasings answered exactly, on a Mac | 6,336 / 6,336 | 6,399 / 6,399 |
 | Two sets of rephrased questions, on a Mac | 128 / 128 and 128 / 128 | 128 / 128 and 128 / 128 |
 | Firmware size | 731,680 bytes | 754,304 bytes |
-| Answers checked over USB on the board | Not tested yet | First 67 of 128 exact, then the USB connection dropped |
-| Median response time on the board | Not measured | 1.89 s |
+| Answers checked over USB on the board | 128 / 128 exact | First 67 of 128 exact, then the USB connection dropped |
+| Median response time on the board | 1.85 s | 1.89 s |
 
-The rephrased questions cover the same topics and answers as the training data, so they do not measure knowledge of new subjects. The full [verification report](docs/verificare.md) for the board is in Romanian.
+The rephrased questions cover the same topics and answers as the training data, so they do not measure knowledge of new subjects. Response times include the USB transfer and a 0.5 s pause while the question is shown. The USB check compares text only, so it does not cover the display or the BOOT button. The [verification report](docs/verificare.md) for the Romanian firmware is in Romanian.
 
 ## Build
 
