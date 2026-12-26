@@ -1,0 +1,12 @@
+.deps/
+build/
+evidence/
+backup/
+__pycache__/
+.venv/
+.DS_Store
+*.bin
+*.elf
+*.map
+*.log
+*.env
