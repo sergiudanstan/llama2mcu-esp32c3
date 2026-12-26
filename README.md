@@ -15,7 +15,13 @@ A small offline tutor for the [Waveshare ESP32-C3-LCD-0.71](https://docs.wavesha
 
 ## Running on the board
 
-These photos show the **Romanian** firmware on the physical board. The English firmware has also been installed on this board and checked over USB, but there are no photos of it yet.
+<p align="center">
+  <img src="en/docs/photo-home.jpg" width="380" alt="Round display showing Mechatronics, Press BOOT or use USB">
+  <img src="en/docs/photo-answer.jpg" width="380" alt="Round display showing the first page of the English definition of mechatronics">
+</p>
+<p align="center"><em>English firmware: the home screen, then the first page of the definition of mechatronics.</em></p>
+
+The photos below show the **Romanian** firmware on the same type of board.
 
 <p align="center">
   <img src="docs/encoder-1.jpg" width="380" alt="Round display showing the first page of the Romanian encoder definition">
