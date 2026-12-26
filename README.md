@@ -65,7 +65,7 @@ This is a tutor with a fixed set of answers, not a general chatbot. [tutor.c](tu
 | Answers checked over USB on the board | 128 / 128 exact | First 67 of 128 exact, then the USB connection dropped |
 | Median response time on the board | 1.85 s | 1.89 s |
 
-The rephrased questions cover the same topics and answers as the training data, so they do not measure knowledge of new subjects. Response times include the USB transfer and a 0.5 s pause while the question is shown. The USB check compares text only, so it does not cover the display or the BOOT button. The [verification report](docs/verificare.md) for the Romanian firmware is in Romanian.
+The rephrased questions cover the same topics and answers as the training data, so they do not measure knowledge of new subjects. Response times include the USB transfer and a 0.5 s pause while the question is shown. The USB check compares text only. On the English firmware, the BOOT button was checked by hand: three presses showed a definition, its example and the next topic on the display. The [verification report](docs/verificare.md) for the Romanian firmware is in Romanian.
 
 ## Build
 
